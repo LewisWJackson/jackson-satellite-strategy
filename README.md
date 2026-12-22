@@ -7,14 +7,14 @@ Install or resume Lewis Jackson’s Cushing radar strategy v0.1.1 on my computer
 
 Read the full setup guide from this exact GitHub revision:
 
-https://raw.githubusercontent.com/LewisWJackson/jackson-satellite-strategy/8371cb5364bfe6067c611226cb4a5b0429c30309/INSTALL.md
+https://raw.githubusercontent.com/LewisWJackson/jackson-satellite-strategy/f655d80fce5a5a65d1c9fa23758a01ed563db096/INSTALL.md
 
-Verify the file’s SHA-256 against 50345fc2937aa3bbf00c76d17a5813e754b8b7dd82a9742c7d24fb52bdf17ea5. Use only that revision. Stop on a mismatch.
+Verify the file’s SHA-256 against f81349ee49c7e2183ddbb0a9031b08d4b883f862accc21899fbf6f4de881e72c. Use only that revision. Stop on a mismatch.
 
 Begin at Stage 1. After my approval, use my authorised Chrome controls to prepare the Coinbase key form. Stop before generating the key. I’ll sign in, create the key, select the JSON in my local dashboard and choose whether to trade. Never read my secrets or place orders.
 ```
 
-[Read the setup guide](https://github.com/LewisWJackson/jackson-satellite-strategy/blob/8371cb5364bfe6067c611226cb4a5b0429c30309/INSTALL.md) · [View the pinned source](https://github.com/LewisWJackson/jackson-satellite-strategy/tree/8371cb5364bfe6067c611226cb4a5b0429c30309/dashboard)
+[Read the setup guide](https://github.com/LewisWJackson/jackson-satellite-strategy/blob/f655d80fce5a5a65d1c9fa23758a01ed563db096/INSTALL.md) · [View the pinned source](https://github.com/LewisWJackson/jackson-satellite-strategy/tree/f655d80fce5a5a65d1c9fa23758a01ed563db096/dashboard)
 
 ## What happens next
 
