@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.mjs -text
+*.svg -text
+prompts/*.md -text

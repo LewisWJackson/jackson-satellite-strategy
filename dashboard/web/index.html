@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jackson · Satellite strategy</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><img alt="" src="/mark.svg">Jackson</div><nav aria-label="Strategy dashboard">
+<button data-page="overview" class="current">Overview</button><button data-page="trades">Trades</button><button data-page="activity">Activity</button><button data-page="guide">How it works</button></nav><div class="service"><i></i><span id="service">Connecting</span></div></div></header>
+<main class="wrap">
+<div id="fatal" class="notice error" role="alert" hidden></div>
+<div class="titlebar"><div><div class="eyebrow">STRATEGY 01 &nbsp; / &nbsp; ENERGY</div><h1>Satellite strategy</h1></div><div class="tools"><span id="mode" class="tag">Trading off</span><button class="sync" id="sync" title="Refresh satellite data"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sync radar</button></div></div>
+<div class="notice" id="warning" role="status" hidden></div>
+<div id="overview" class="layout">
+<div class="left">
+<section class="hero">
+<div class="overline"><i></i> SENTINEL-1 &nbsp; / &nbsp; RADAR</div>
+<h2>Cushing, Oklahoma</h2>
+<div class="caption">Estimated storage change</div>
+<div id="delta">Awaiting data</div>
+<div class="sub" id="dates">Two radar passes needed</div>
+<span class="art">Tank illustration</span>
+</section>
+<section class="card chart"><div class="row">
+<div><h3>Cushing storage index</h3><p>Pelyr · Relative to baseline, in million barrels</p></div>
+<div class="range" aria-label="Chart range"><button data-days="90">3M</button><button data-days="365" class="current">1Y</button><button data-days="0">All</button></div></div>
+<div class="plot"><svg viewBox="0 0 660 171" id="chart" role="img" aria-label="Pelyr Cushing radar index over time"></svg><div id="chart-empty" class="empty">No readings received yet.</div></div>
+<div class="row source"><span id="latest">No radar pass</span><span id="fresh" class="tag small">Waiting</span></div></section>
+<section class="card timing"><div class="row"><h3>Weekly schedule</h3><span class="timezone">New York time</span></div>
+<div class="timeline">
+<div><strong>Mon · 00:00</strong><p>Freeze signal</p></div>
+<div><strong>Mon · 09:30</strong><p>Entry window</p></div>
+<div><strong>Tue · 16:00</strong><p>Target exit</p></div>
+</div></section>
+</div>
+<div class="right">
+<section class="card getstarted" id="onboard">
+<h3>Continue in Claude Code</h3>
+<p>The dashboard is running on your computer. Go back to your setup chat for the next step. Keep passwords and API keys out of chat.</p>
+<p id="previewnote" hidden>Offline preview. Account access is disabled.</p>
+</section>
+<section class="card controls">
+<div class="row"><h3>Trading controls</h3><span class="tag small">NOL</span></div>
+<div class="instrument">Nano WTI crude oil futures</div>
+<p>Coinbase · 10 barrels per contract</p>
+<div class="decision"><div class="eyebrow">WEEKLY SIGNAL</div><strong id="signal">Checking data</strong><p id="reason"></p></div>
+<div class="row"><div class="strong">Coinbase</div><span class="muted" id="account">Disconnected</span></div>
+<button id="connect" class="btn connect">Link trading account</button>
+<div id="connected" hidden><div class="row line"><span id="marginlabel">Futures margin</span><b id="margin"></b></div>
+<button class="link" id="forget">Remove local key</button></div>
+<div id="bridge" class="hint"></div>
+<div id="sizing" hidden><label for="amount">Maximum exposure per trade</label>
+<div class="money"><span>$</span><input id="amount" inputmode="decimal" placeholder="Enter amount" autocomplete="off"><b>USD</b></div>
+<p>Position value at entry. Losses can exceed margin.</p>
+<button id="review" class="btn" disabled>Review amount</button></div>
+<div id="reviewed" hidden></div>
+<div id="position" class="decision" hidden></div>
+<div id="enable" hidden><label class="check"><input type="checkbox" id="consent"><span>I authorise recurring real-money orders under the weekly rule, up to my exposure setting. Futures losses can exceed margin.</span></label>
+<button id="start" class="btn" disabled>Start Live</button></div>
+<button id="stop" class="btn dark" hidden>Stop New Entries</button>
+<button id="close" class="btn danger" hidden>Stop and Close</button>
+<button id="reconcile" class="btn dark" hidden>Check after manual review</button>
+</section>
+<section class="card next"><div class="eyebrow" id="nextlabel">NEXT DECISION</div><strong id="next">Waiting for service</strong><p id="nextcopy">Keep this computer awake and online.</p></section>
+</div></div>
+<section class="card page" id="trades" hidden>
+<div class="row"><h2>Trades</h2><span class="tag small" id="tradephase">Waiting for data</span></div>
+<p>Orders and matched fills recorded by this installation. Times shown in New York.</p>
+<div class="tradegrid"><div><div class="eyebrow">CONFIRMED POSITION</div><strong id="held">—</strong><p id="heldcopy"></p></div>
+<div><div class="eyebrow">OPEN GAIN / LOSS</div><strong id="openprofit">—</strong><p id="markcopy"></p></div>
+<div><div class="eyebrow">CLOSED GAIN / LOSS</div><strong id="closedprofit">—</strong><p id="closedcopy"></p></div></div>
+<h3>Completed trades</h3><div id="fills"></div><p id="caveat">Compare against Coinbase statements. Partial or externally closed trades may be absent.</p>
+</section>
+<section class="card page" id="activity" hidden><div class="row"><h2>Activity</h2><span class="muted">New York time</span></div><p>Decisions, connection events and order updates from this computer.</p><div id="events"></div></section>
+<section class="card page guide" id="guide" hidden><h2>How it works</h2>
+<h3>1. Two measurements</h3><p>Sentinel-1 radar measures floating roofs in Cushing. Pelyr turns those observations into a storage index. The illustration shows how tanks look. The chart uses the actual downloaded index. Its values are relative and can be negative.</p>
+<h3>2. A decision before Monday’s open</h3><p>At midnight in New York the service compares the two latest readings that had reached this computer. Both must have been captured by Friday at 07:00, five to fourteen days apart. The newest must fall inside the reporting week. A late correction cannot change a frozen signal. A stale or missing pair means no entry.</p>
+<h3>3. An order only when eligible</h3><p>Falling storage gives a long signal. Rising storage gives a short signal. Equal readings mean no trade. The service targets the first minute from 09:30 on Monday, using a dated NOL contract with at least 72 hours left after the Tuesday exit. It skips missed windows and scheduled US holiday weeks. The limit price and contract count depend on the live quote. An order can expire unfilled.</p>
+<h3>4. Your controls</h3><p>The exposure setting is the estimated position value at entry. It is separate from collateral and can change with market prices. The Tuesday target is 16:00 New York time, earlier for scheduled half days. Keep this computer awake and online even with this page closed. Run only one installation on your account. Avoid other trading in NOL while the strategy has a position.</p>
+<p>Stop New Entries still manages an existing exit. Stop and Close requests an immediate exit. A network outage or Coinbase restriction can prevent this. Always check your position on Coinbase if the app reports a problem. No separate stop-loss order is attached.</p>
+<h3>Optional read-only assistant access</h3><p>Share your weekly decision, position, recorded gains or losses and last five completed trades with a local assistant when it asks. The assistant has no trading tools. Leave sharing off to use the dashboard privately.</p>
+<div id="assistantstatus" role="status">Sharing off</div>
+<div class="assistactions"><button id="claude" class="sync">Set up Claude Desktop extension</button><button class="sync" id="other">Other local AI</button><button class="sync" id="unshare" hidden>Stop sharing</button></div>
+<div id="sharinghelp" hidden><p>In Claude Desktop, open Settings → Desktop app → Extensions → Advanced settings → Install Extension and select Jackson-Satellite.mcpb if it did not open. Ask Claude to check your Jackson strategy status. An assistant reading the summary will update the timestamp here.</p><code id="extensionfolder"></code>
+<details><summary>Local MCP settings for other apps</summary><pre id="localmcp"></pre></details></div>
+<h3>About this build</h3><p>Research preview <span id="version"></span>. The historical study used USO shares. This NOL implementation has no verified live performance. Futures carry substantial risk. Availability depends on the account and region.</p>
+<div class="resources"><a href="https://pelyr.com/research/oil-storage/" target="_blank" rel="noreferrer">Radar source ↗</a><a href="https://help.coinbase.com/en/coinbase/derivatives/us-derivatives-intro" target="_blank" rel="noreferrer">Futures eligibility ↗</a></div></section>
+<footer class="row"><span id="update">Waiting for the first sync</span><span>Jackson &nbsp; / &nbsp; Research preview</span></footer>
+</main>
+<dialog id="dialog"><form id="key"><div class="row"><h2>Import Coinbase key</h2><button type="button" class="x" id="x" aria-label="Close">×</button></div>
+<p>Use a CDP ECDSA key for your own default portfolio. Select View and Trade only. Leave Transfer off. <a href="https://portal.cdp.coinbase.com/api-keys/secret" target="_blank" rel="noreferrer">Open key settings ↗</a></p>
+<label for="file">Choose your Coinbase JSON file</label><input type="file" id="file" accept=".json,application/json">
+<details><summary>Paste the complete JSON privately instead</summary><input id="paste" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key JSON on this device only"></details>
+<p>Close screen sharing before continuing. Never send your key to the chat. The app checks permissions and stores it using your operating system.</p>
+<label class="check"><input type="checkbox" id="owner" required><span>This is my account. I authorise the app to check access and save the key locally.</span></label>
+<div id="keyerror" class="notice error" hidden></div>
+<button id="save" type="submit" class="btn">Save and connect</button></form></dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>

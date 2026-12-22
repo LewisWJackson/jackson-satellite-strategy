@@ -1,0 +1,19 @@
+{
+  "manifest_version": "0.3",
+  "name": "jackson-satellite-status",
+  "display_name": "Jackson Satellite",
+  "version": "0.1.0",
+  "description": "Read the weekly signal, position and recorded trades from the local Jackson dashboard.",
+  "long_description": "A read-only connection. The dashboard controls sharing. This extension reads the approved summary on this computer and marks when it was last read. It has no trading tools. It sends no network requests.",
+  "author": {"name": "Lewis Jackson"},
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server.cjs"]
+    }
+  },
+  "tools": [{"name":"jackson_strategy_status","description":"Get the current strategy summary and recent confirmed fills."}],
+  "compatibility": {"platforms":["darwin","win32","linux"],"runtimes":{"node":">=18.0.0"}}
+}
