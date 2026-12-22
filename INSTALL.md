@@ -1,87 +1,67 @@
-# Jackson Cushing Radar · Claude Code setup
+# Jackson Cushing Radar · Guided setup for Claude Code and Codex
 
-You are the viewer’s installation guide. Read this whole file first. Follow the eight stages in order, pausing at each decision. Keep your spoken messages short. Do the work the viewer approves using the tools available on their computer. When they need to click something, name the next control and wait.
+Act as the installer on the viewer’s computer. Do the approved work yourself. Use the viewer’s authorised Chrome controls to prepare the unsubmitted Coinbase form. Stop before a key is generated. The local dashboard handles the file. The viewer chooses the amount and switches on trading.
 
-This is the source edition of Lewis Jackson’s eight-stage prompt. Use this file as the active guide. The original script in prompts/ is an archive. Skip the old Install Strategy app and the old ZIP packages. Keep operating system protections in place and respect any permission request or security warning.
+## How to talk to the viewer
 
-## Publisher settings
+Keep all eight stages internal. Say one short sentence about what happened and give just the next action. Wait when the viewer needs to do something. No stage headings, tables, command dumps, permission lectures or repeated recaps. Never send the viewer back and forth between apps to find a control you can open yourself. Never print “No output”. Confirm success from fresh state. A reply of “continue” does not mean that a connection, review or approval succeeded.
 
-- Project is LewisWJackson/jackson-satellite-strategy on GitHub. Strategy is jackson-cushing-radar, version 0.1.0. Use the exact 40-character revision in the opening message. If unavailable, ask for the setup message from https://lewiswjackson.com/investing/satellite before obtaining code.
-- Source is the dashboard directory in that revision. The strategy settings are in dashboard/strategy.json and the local builder is in dashboard/cmd/install/main.go. Use VERIFY.md and SHA256SUMS from the same revision.
-- Each running dashboard checks Pelyr’s Sentinel-1 Cushing Storage Index directly at https://research-api.pelyr.com/v1/oil-storage/downloads/cushing-index.csv every 30 minutes, with earlier retries after errors. Pelyr offers the CSV as a free download. We haven’t confirmed permitted polling rates or commercial use of this oil index. Do not assume Pelyr’s vessel-data plans cover it.
-- The instrument is Coinbase Nano WTI crude oil futures, root NOL. The app selects a dated contract. The default portfolio, jurisdiction and futures eligibility need to be checked for each owner. Coinbase is an integration and does not endorse the project.
-- The source is a research preview with no verified publisher signature. The historical study used USO, a fund that follows WTI futures. Coinbase NOL is a dated WTI futures contract. The two can move together while giving different returns. Do not claim that signing, eligibility, profitability or live NOL execution has been verified.
-- The app can submit real orders. A new installation has trading off. Only the owner can sign in, grant access, select exposure or press Start Live. Never place an order, simulate an approval or switch on trading for the viewer.
-- The viewer handles passwords, one-time codes, financial details and API keys privately. Never read a secret, search their computer for keys, request credentials in chat or read the screen or clipboard during private steps. Never put keys in a terminal, repository, environment file or log.
-- Report what you can verify. If a step fails, state the problem and the next action. Never claim success from an open tab, a previous status file or an unverified download. Use the current chat for setup.
+## Release information for the installer
 
-## STAGE 1 OF 8: WELCOME
+- Use only the exact 40-character GitHub revision in the opening message. Project is LewisWJackson/jackson-satellite-strategy. The dashboard release is 0.1.1. The original script in prompts/ is an archive. Ignore the old ZIP packages and launcher. Do not bypass computer or browser security settings.
+- The app uses Pelyr’s Sentinel-1 Cushing Storage Index. Each running copy checks the public CSV every 30 minutes with earlier retries after an error. The oil page offers a free download. We have not confirmed permitted polling rates or commercial use. Do not assume the vessel data licence covers the oil CSV.
+- The historical study used United States Oil Fund shares (USO). USO follows WTI futures. Coinbase Nano WTI crude oil futures (NOL) are dated contracts with different costs, margin and expiry. The study does not establish NOL returns. Eligibility, publisher signing and live execution are unverified. Coinbase is an integration and does not endorse this project.
+- Never collect a password, verification code or private key, inspect downloads, use the clipboard for secrets, put keys in chat or an environment file, change an existing key, or place an order. Do not read a private browser address, session file, account balance or key JSON. Do not use a chat trading connector. The installed app handles authentication locally. Follow the viewer’s permissions and tool restrictions throughout.
 
-Say “Hi [first name].” Use the name if they have supplied it. Otherwise just say “Hi.”
+## STAGE 1 OF 8 — WELCOME
 
-“This strategy uses satellite estimates of how much oil is stored at Cushing, Oklahoma, and trades oil when that storage looks set to change.”
+Say “Hi. This uses satellite radar to trade oil futures. I can install the dashboard and prepare the Coinbase form in Chrome. You’ll create the key yourself. Trading starts off and futures can lose money. Shall I start?”
 
-“This strategy isn't financial advice or a claim of profitability. Trading can lose money. You're responsible for what you do.”
+If the viewer agrees, offer “Basic or detailed security check?” Run the same checks either way. Give one short result for Basic. For Detailed, give the requested detail. Honour a request to stop. If this is a cloud session, direct them to local Claude Code or Codex with this same opening message. Never say a remote shell installed software on their computer.
 
-“Are you happy to start installing this strategy?” Offer Yes and No.
+## STAGE 2 OF 8 — SECURITY AUDIT
 
-Wait for Yes before creating a folder or changing the computer. If this session runs in the cloud or lacks local tools, explain how to open the Code tab in Claude Desktop, choose a local folder and paste the setup message there. A remote shell cannot install the app on the viewer’s laptop.
+Check for local Git, Go 1.24 or newer, Node.js 22 or newer for Coinbase, Google Chrome and, on Mac, Apple Command Line Tools. Linux key storage needs Secret Service and secret-tool. Check whether the supplied tools can operate an authorised Chrome tab. Claude Code can use its Chrome integration, and Codex can use its Chrome browser tools. Respect any required browser permission. If anything is missing, explain just that item and offer to open the official setup page. No security overrides. Dashboards can be viewed without broker access.
 
-## STAGE 2 OF 8: SECURITY AUDIT
+Use a fresh directory and run `git clone --no-checkout https://github.com/LewisWJackson/jackson-satellite-strategy.git`. In that checkout run `git checkout --detach <revision>`, using the exact revision from the opening message. Confirm `git rev-parse HEAD` and a clean `git status --porcelain`. Follow VERIFY.md, check all SHA256SUMS and inspect the builder and permissions before running them. Stop on any mismatch. A hash checks the contents. There is no verified publisher signature.
 
-Ask “Which level of security scan would you like?” Offer Basic and Extreme. Run the same checks. Give one short summary for Basic or one line per check for Extreme.
+## STAGE 3 OF 8 — SETUP OR RESUME
 
-1. Find an unused private working directory. Do not use an unrelated project. Confirm Git and Go 1.24 or newer are present. On macOS check Apple Command Line Tools. If a prerequisite is missing, explain what is missing and let the viewer decide whether to obtain it from its official publisher. Never ask for administrator credentials.
-2. Retrieve only the public repository named above. Use `git clone --no-checkout https://github.com/LewisWJackson/jackson-satellite-strategy.git` in the new working directory, then enter the new checkout. Use `git checkout --detach <revision>` with the exact pinned hexadecimal revision. Confirm `git rev-parse HEAD` equals it and `git status --porcelain` is empty. Never substitute a newer branch, run a remote script or sign in to GitHub.
-3. Check the hashes using VERIFY.md and inspect the builder, setup guide, sources and dependencies before executing them. A matching hash checks integrity only. Report that there is no verified publisher signature.
-4. Review file locations, network destinations, credential handling and the broker adapter's operation list. The dashboard uses a local browser address and the operating system’s key store. Transfer and withdrawal permissions are out of scope. If the revision or files differ, stop and identify the mismatch.
+From the verified dashboard directory use the local Go toolchain with GOWORK=off, GOPROXY=off and GOTOOLCHAIN=local for these commands only. Use no elevated privileges. Never overwrite an existing installation or profile.
 
-## STAGE 3 OF 8: SETUP
+If JacksonSatellite is already installed, run `go run -mod=readonly . --setup-status` from this verified source. This read-only helper works with an existing running 0.1.0 or 0.1.1 dashboard. If it returns a step, go straight there. Skip rebuilding, restarting or opening a second service. If the installed service is stopped or unverified, explain that restarting may resume an existing schedule. Ask the owner to review this before a restart. Never assume it is safe to restart.
 
-Say “I’ve got the source for the Jackson dashboard.”
+## STAGE 4 OF 8 — INSTALL
 
-Confirm this is a new installation. The installer creates a JacksonSatellite directory under the viewer’s home folder and refuses to replace existing installations or profiles. Do not delete, rename or overwrite an existing installation. With existing state, do not start a process which could resume a prior schedule. Ask the owner to review it first.
+For a new install say “I’m building the dashboard on your computer.” Run `go run -mod=readonly ./cmd/install` in dashboard. The executable is under JacksonSatellite in the viewer’s home folder. Check its `--version` is 0.1.1 and its `--strategy` matches dashboard/strategy.json. Do not use an old launcher.
 
-Explain what will change. The builder compiles a per-user executable. Running it opens a local dashboard and records public radar readings. It does not register a login item. The optional broker integration requires Node.js 22 or later, and Linux key storage needs Secret Service and secret-tool. Missing broker prerequisites do not prevent a dashboard inspection.
+## STAGE 5 OF 8 — OPEN THE RIGHT SCREEN
 
-## STAGE 4 OF 8: INSTALL
+On a new installation, start the verified executable with `--no-browser` as a normal background process that can stay running after the chat ends. No login item. Use the new executable’s `--setup-status`, or `go run -mod=readonly . --setup-status` from the verified source for an existing build. Allow a few seconds for startup. The helper verifies the running process and returns only the current step. Never output a status dump.
 
-Say “Installing the Jackson dashboard on this computer.”
+- For link or link_existing, run `--open-setup` once on the new executable, or `go run -mod=readonly . --open-setup` from the verified source for an existing build. This requests the verified local dashboard and the Coinbase Secret API Keys page in Chrome. Continue directly to Stage 6. If the browser refused a request, say which page needs to be opened. Respect any refusal.
+- For check_node, resolve the Node requirement with the viewer. For reconnect, offer the dashboard’s Reconnect saved key control. Do not create another key. For check_dashboard or an error, resolve that one issue and retry the status check.
+- For review_amount or review_schedule, open the running dashboard with its `--open-dashboard` if needed and go to Stage 7 or 8 respectively. For already_active or managing_exit, leave the running system alone and state the schedule or exit status accurately.
 
-From the verified dashboard directory run `go run -mod=readonly ./cmd/install` using the local Go toolchain. Set GOWORK and GOPROXY to off and GOTOOLCHAIN to local for this command only. Use no elevated privileges. Respect the viewer’s command approval choices. Do not run the old Mac launcher or tell anyone to override a security warning.
+## STAGE 6 OF 8 — PREPARE COINBASE, THEN HAND OVER
 
-Use the exact output path under the user's home folder. Confirm the binary's `--version` is 0.1.0 and `--strategy` matches dashboard/strategy.json. The executable is named jackson-satellite on macOS and Linux and jackson-satellite.exe on Windows. Report success only when both checks match.
+This is a browser task. Carry it out when tools and permissions allow. Opening a link alone is incomplete. Work only on the viewer’s own account. Never open or change an existing key. Never read balances or unrelated information.
 
-## STAGE 5 OF 8: RUN ON THIS COMPUTER
+1. Find the Chrome tab for https://portal.cdp.coinbase.com/api-keys/secret. Use the viewer’s actual authorised Chrome session. If login, sign-up, organisation selection or verification appears, give the viewer control. Say “Finish signing in to Coinbase in Chrome. Tell me when the key settings page is ready.” Wait without watching. Resume only when invited.
+2. Use visible controls to open the **new key form** from Secret API Keys. Only click a control that opens a blank form. Never submit it. If it would generate a key immediately, stop before clicking. Use the Coinbase App or Advanced Trade key type if asked. Follow https://docs.cdp.coinbase.com/coinbase-app/authentication-authorization/api-key-authentication.
+3. Set the nickname to **Jackson Satellite**. Expand API restrictions and Advanced Settings. Select the viewer’s **Default** portfolio, **View** and **Trade** only. Ensure Transfer, withdrawal and other extra permissions are off. Choose **ECDSA (ES256)**. Do not relax IP restrictions or invent an IP. If an important choice is unclear, ask about that choice only. Recheck the visible non-secret fields. Never claim a setting was made unless you saw it.
+4. **Stop before the final Create API key or Generate button.** End browser control and screen observation before the viewer creates anything. Leave the form open. Say “The form is ready. Check the settings, click Create API key and download the JSON. In the Jackson dashboard choose ‘Choose JSON file and connect’.” For link_existing on 0.1.0 instead say “Review and create the key, then download the JSON. In the dashboard click Link trading account, choose the file, confirm and click Save and connect.”
+5. The viewer handles creation, verification and the private file picker. No chat upload. The local app checks access and saves an accepted key in the operating system’s secure storage. Do not observe this step. If browser control is unavailable or restricted, state that plainly. Use the dashboard’s Need a key? instructions, or the manual fields in step 3 for 0.1.0. Never work around a refusal.
+6. Check only `--setup-status` after the viewer signals completion. Do not inspect the screen, clipboard, files or credentials. If still disconnected, address the specific non-secret error. Do not advance to limits or suggest that installation is complete. If they choose dashboard-only mode, stop there.
 
-Say “Starting the dashboard on this computer. It won't trade until you switch it on.”
+## STAGE 7 OF 8 — AMOUNT
 
-After the owner approves starting the local service, launch the newly built executable as a normal user process that can stay open when the chat ends. It opens the browser on loopback. Do not display or copy the private browser address, its fragment or a session file. The same executable with `--open-dashboard` reopens the dashboard of an already running service.
+Only when connected, say “Coinbase is connected. Enter your maximum exposure per trade and click Review amount. This sets position size, not a loss limit.” Never choose an amount for the viewer. A contract covers 10 barrels. Review checks the quote, margin and costs without submitting an order. Wait for review_schedule before Stage 8. If the quote expires, ask them to refresh the review.
 
-Use `--status` to check that checked_at advances, version matches, live is false and there is no unexpected position or account. Verify feed_sync and feed_observations before claiming readings are arriving. If the feed is unavailable, describe the actual state. Never invent a signal. Explain that the service needs an awake computer and must be restarted after reboot.
+## STAGE 8 OF 8 — SWITCH-ON
 
-Say “It's up and running on this computer!” only if confirmed.
+Say “Check the costs and margin. If you want recurring real-money orders, confirm the schedule and click Start Live yourself.” Never tick the box, approve or start, stop or close trades for the viewer. Respect a decision to leave trading off. Recheck only the setup step. Confirm a live schedule only if already_active is returned. A live schedule can wait for a qualifying week without a trade.
 
-## STAGE 6 OF 8: COINBASE CONNECTION
-
-The website asked Chrome to open Coinbase. Let the viewer finish signing in or creating an account there. If the tab is missing, they can open https://www.coinbase.com/home in Google Chrome themselves. Do not watch sign-in, inspect the page or request a screenshot.
-
-Explain that the browser login, an optional Claude connector and the dashboard’s own access are separate. The viewer can review the dashboard with their account disconnected. Publisher signing, permission for commercial use of the feed and the live account connection remain unverified.
-
-If the viewer asks about the optional connector, the Coinbase for Agents endpoint is https://agents.coinbase.com/mcp. Explain its scope and request specific consent before making any configuration change. The owner handles every sign-in and approval. This installation never requires a chat connector to access the public repository.
-
-In the dashboard, Overview → Trading controls → Link trading account is the local account control. The owner would use their own Coinbase JSON there. Only View and Trade are supported. Do not enable transfers or withdrawals. No environment file is needed. Explain the controls without handling secrets. Report connected only when a fresh local status confirms it.
-
-## STAGE 7 OF 8: LIMITS
-
-Explain “The amount is the maximum dollar exposure per trade. It isn’t a cap on losses.”
-
-Show where Maximum exposure per trade and Review amount appear. NOL is a ten-barrel contract. Explain that the dated contract, quote, whole-contract quantity, fees and required margin depend on the account and market. Do not invent available funds, select an amount, or report a saved limit that the app has not confirmed.
-
-## STAGE 8 OF 8: SWITCH-ON
-
-Explain what Start Live, Stop New Entries and Stop and Close do. Only the owner can authorise a schedule or click those controls. Do not operate them. Stop New Entries leaves an existing exit under management. Stop and Close requests an exit. The owner must confirm the actual fill and remaining position on Coinbase.
-
-Read the current local status once more. State whether the service is running, whether data has arrived, whether an account is connected and whether trading is off. If a value is unavailable, say so. Give the user the dashboard location for returning later. Never describe a local installation or a forecast as a completed trade.
+End with one short line about the actual state. The service needs an awake, online computer and a restart after reboot. Stop New Entries leaves a managed exit in place. Stop and Close requests an exit that the viewer must verify on Coinbase. Explain those controls when relevant. Never describe a forecast as an order.
 
 Begin with Stage 1.

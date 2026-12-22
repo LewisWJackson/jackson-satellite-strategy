@@ -35,15 +35,14 @@
 </div>
 <div class="right">
 <section class="card getstarted" id="onboard">
-<h3>Continue in Claude Code</h3>
-<p>The dashboard is running on your computer. Go back to your setup chat for the next step. Keep passwords and API keys out of chat.</p>
-<p id="previewnote" hidden>Offline preview. Account access is disabled.</p>
+<div class="eyebrow" id="setupstep">ACCOUNT SETUP</div>
+<h3 id="setuptitle">Connect Coinbase</h3>
+<p id="setupcopy" aria-live="polite">Choose your Coinbase key file on this computer. Trading stays off until you approve it.</p>
 </section>
 <section class="card controls">
 <div class="row"><h3>Trading controls</h3><span class="tag small">NOL</span></div>
 <div class="instrument">Nano WTI crude oil futures</div>
 <p>Coinbase · 10 barrels per contract</p>
-<div class="decision"><div class="eyebrow">WEEKLY SIGNAL</div><strong id="signal">Checking data</strong><p id="reason"></p></div>
 <div class="row"><div class="strong">Coinbase</div><span class="muted" id="account">Disconnected</span></div>
 <button id="connect" class="btn connect">Link trading account</button>
 <div id="connected" hidden><div class="row line"><span id="marginlabel">Futures margin</span><b id="margin"></b></div>
@@ -60,6 +59,7 @@
 <button id="stop" class="btn dark" hidden>Stop New Entries</button>
 <button id="close" class="btn danger" hidden>Stop and Close</button>
 <button id="reconcile" class="btn dark" hidden>Check after manual review</button>
+<div class="decision"><div class="eyebrow">WEEKLY SIGNAL</div><strong id="signal">Checking data</strong><p id="reason"></p></div>
 </section>
 <section class="card next"><div class="eyebrow" id="nextlabel">NEXT DECISION</div><strong id="next">Waiting for service</strong><p id="nextcopy">Keep this computer awake and online.</p></section>
 </div></div>
@@ -87,13 +87,22 @@
 <div class="resources"><a href="https://pelyr.com/research/oil-storage/" target="_blank" rel="noreferrer">Radar source ↗</a><a href="https://help.coinbase.com/en/coinbase/derivatives/us-derivatives-intro" target="_blank" rel="noreferrer">Futures eligibility ↗</a></div></section>
 <footer class="row"><span id="update">Waiting for the first sync</span><span>Jackson &nbsp; / &nbsp; Research preview</span></footer>
 </main>
-<dialog id="dialog"><form id="key"><div class="row"><h2>Import Coinbase key</h2><button type="button" class="x" id="x" aria-label="Close">×</button></div>
-<p>Use a CDP ECDSA key for your own default portfolio. Select View and Trade only. Leave Transfer off. <a href="https://portal.cdp.coinbase.com/api-keys/secret" target="_blank" rel="noreferrer">Open key settings ↗</a></p>
-<label for="file">Choose your Coinbase JSON file</label><input type="file" id="file" accept=".json,application/json">
-<details><summary>Paste the complete JSON privately instead</summary><input id="paste" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key JSON on this device only"></details>
-<p>Close screen sharing before continuing. Never send your key to the chat. The app checks permissions and stores it using your operating system.</p>
-<label class="check"><input type="checkbox" id="owner" required><span>This is my account. I authorise the app to check access and save the key locally.</span></label>
-<div id="keyerror" class="notice error" hidden></div>
-<button id="save" type="submit" class="btn">Save and connect</button></form></dialog>
+<dialog id="dialog" aria-labelledby="keytitle"><form id="key"><div class="row"><div class="eyebrow">1 OF 3 &nbsp; / &nbsp; COINBASE</div><button type="button" class="x" id="x" aria-label="Close">×</button></div>
+<h2 id="keytitle">Connect Coinbase</h2>
+<p>Review your settings in Coinbase and create your key. Click <b>Download API key</b>, then choose the JSON file here.</p>
+<details class="instructions"><summary>Need a key?</summary>
+<ol><li><a href="https://portal.cdp.coinbase.com/api-keys/secret" target="_blank" rel="noreferrer">Open key settings ↗</a> and choose <b>Create API key</b>.</li>
+<li>Choose your default portfolio. Enable <b>View</b> and <b>Trade</b> only. Leave Transfer off.</li>
+<li>Under Advanced Settings choose <b>ECDSA</b>. Create the key and select <b>Download API key</b>.</li></ol></details>
+<p>By choosing a file, I confirm this is my account and authorise the app to check access with Coinbase and save the key in this computer’s secure storage.</p>
+<input type="file" id="file" aria-label="Coinbase key file" accept=".json,application/json" hidden>
+<button id="choose" class="btn" type="button">Choose JSON file and connect</button>
+<p class="hint">Trading stays off. Keep the key out of chat and screen sharing.</p>
+<div id="keyerror" class="notice error" role="alert" hidden></div>
+<details><summary>Paste the complete JSON privately instead</summary><input id="paste" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key JSON on this device only">
+<label class="check"><input type="checkbox" id="owner"><span>This is my account. Check access with Coinbase and save my key in this computer’s secure storage.</span></label>
+<button id="save" type="submit" class="btn" disabled>Save and connect</button>
+</details>
+<button id="later" type="button" class="link">View dashboard only</button></form></dialog>
 <div id="notice" role="status" hidden></div>
 </body></html>

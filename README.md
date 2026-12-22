@@ -1,10 +1,13 @@
 # Jackson Satellite Strategy
 
-[Open the setup page](https://lewiswjackson.com/investing/satellite)
+Start with [Install Strategy](https://lewiswjackson.com/investing/satellite) or use the opening message on the [repository home page](https://github.com/LewisWJackson/jackson-satellite-strategy). Use a local Claude Code or Codex session with permission to control Google Chrome.
 
-Click **Install Strategy** once. The site asks Google Chrome to open Coinbase and Claude Desktop to start a local **Code** session. Sign in or create an account in the Coinbase tab. In Claude, check the message, then press **Enter**. Claude Code reads [the eight-stage guide](INSTALL.md) and asks before changing your computer.
+1. **Start setup.** The assistant checks your computer and builds the dashboard. It can also resume a running 0.1.0 or 0.1.1 installation without replacing it.
+2. **Review the Coinbase form.** When Chrome access is available, the assistant prepares the new key form and stops. Check the name, Default portfolio, View and Trade only, Transfer off and ECDSA. You sign in privately, create the key, finish verification and choose **Download API key**.
+3. **Choose your file.** In the local dashboard click **Choose JSON file and connect**. The app checks permissions and futures access, then stores the key using your operating system. On 0.1.0 click **Link trading account**, choose the file, confirm and click **Save and connect**. Never send the file to chat.
+4. **Choose your exposure.** Review the amount, fees and margin. Only you can turn on recurring orders with **Start Live**. Connecting alone leaves trading off.
 
-Your browser may ask for permission or block an app link. If Coinbase did not open, go to https://www.coinbase.com/home in Chrome. If Claude Code opens without the message, use **Copy setup message**. If you only have Claude on the web, you can read the guide there. Running commands on your computer requires a local session.
+If your app blocks a link, open [Coinbase](https://www.coinbase.com/home) in Chrome. For a missing draft, use **Copy setup message** on the website. Browser control depends on the client, permissions and site. If it’s unavailable, the dashboard shows the [key settings](https://portal.cdp.coinbase.com/api-keys/secret) under **Need a key?**. [Coinbase’s instructions](https://docs.cdp.coinbase.com/coinbase-app/authentication-authorization/api-key-authentication) explain the form.
 
 ## What gets installed
 

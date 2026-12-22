@@ -23,3 +23,5 @@ func shellURL(raw string) error {
 	return nil
 }
 func openBrowser(u string) error { return shellURL(u) }
+
+func openChrome(u string) error { return shellURL("google-chrome:" + u) }

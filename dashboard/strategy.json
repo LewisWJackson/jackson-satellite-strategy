@@ -1,6 +1,6 @@
 {
   "strategy_id": "jackson-cushing-radar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "release": "research-preview",
   "source": "Pelyr Sentinel-1 Cushing Storage Index",
   "source_url": "https://research-api.pelyr.com/v1/oil-storage/downloads/cushing-index.csv",

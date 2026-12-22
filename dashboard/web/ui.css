@@ -20,3 +20,19 @@ dialog{width:min(92vw,460px);color:var(--ink);padding:26px}dialog::backdrop{back
 @media(max-width:990px){.getstarted{padding:19px}.tradegrid{gap:10px}.tradegrid>div{padding:14px}.tradegrid strong{font-size:21px}}
 @media(max-width:780px){.getstarted{padding:18px}.layout:has(#onboard:not([hidden])) .left,.layout:has(#onboard:not([hidden])) .right{display:contents}.hero{order:-4}#onboard{order:-3}.controls{order:-2}.chart{order:-1}.tradegrid,.fillrow{grid-template-columns:1fr}.tradegrid{margin:20px 0}.fillrow{gap:8px}.fillrow>div:last-child{text-align:left}.fillrow>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.tradegrid .eyebrow{letter-spacing:1px}#trades h2{font-size:22px}nav button{font-size:12px}}
 #fullprompt{width:min(820px,94vw);padding:23px}#fullprompt pre#prompttext{white-space:pre-wrap;overflow-wrap:anywhere;max-height:58vh;line-height:1.55;font-family:var(--mono);font-size:12px}#fullprompt .link,.alternate .link{margin:0;font-size:13px}.alternate .link{font-weight:550}.getstarted .alternate{justify-content:space-between;gap:10px}.alternate .link:disabled{display:none}.install:disabled{cursor:default}.launch{overflow-wrap:anywhere}#copystate{font-size:12px}
+
+/* Guided connection */
+.getstarted .eyebrow, #dialog .eyebrow { color: var(--mint); font-size: 11px; }
+.getstarted h3, #dialog h2 { margin-top: 9px; }
+#dialog { width: min(94vw, 486px); max-height: 94dvh; padding: 24px 28px; overflow-y: auto; }
+#dialog .x { width: 36px; height: 36px; line-height: 1; margin: -5px -6px -5px 0; }
+#dialog .instructions { margin: 12px 0 19px; background: #f2f6f2; border-radius: 9px; padding: 12px 15px; }
+#dialog summary { font-size: 14px; font-weight: 550; }
+#dialog ol { padding-left: 19px; margin: 10px 0 0; line-height: 1.5; font-size: 14px; }
+#dialog li + li { margin-top: 7px; }
+#dialog .hint { font-size: 13px; margin: 12px 0; }
+#dialog #file { min-width: 0; max-width: 100%; padding: 9px; }
+#file::file-selector-button { cursor: pointer; background: white; border: 1px solid #c2d4cd; border-radius: 6px; margin-right: 9px; color: #145744; padding: 9px 12px; font: inherit; font-weight: 600; }
+#later { display: block; margin: 16px auto 0; padding: 3px; }
+#reviewed { scroll-margin: 24px; }
+@media(max-width:530px) { #dialog { padding: 18px; } }

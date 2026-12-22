@@ -7,7 +7,7 @@ const stamp=s=>!!s&&!s.startsWith('0001')
 const dt=(s,clock=false)=>new Date(s).toLocaleString('en-US',{month:'short',day:'numeric',year:clock?undefined:'numeric',hour:clock?'numeric':undefined,minute:clock?'2-digit':undefined,timeZone:'America/New_York'})
 const token=location.hash.slice(1)||sessionStorage.getItem('local')
 if(location.hash){history.replaceState(null,'','/');sessionStorage.setItem('local',token)}
-let data,days=365,busy=false,lastRender='',timer,reset=false
+let data,days=365,busy=false,lastRender='',timer,reset=false,firstView=true,available=false
 const headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'}
 function el(type,txt,cls){
  const e=document.createElement(type);e.textContent=txt||'';if(cls)e.className=cls;return e
@@ -80,7 +80,6 @@ function draw(){
 function render(){
  const d=data,h=d.History||[],a=h.at(-2),b=h.at(-1),f=d.Signal,t=d.Trade
  const online=d.Connected,locked=d.Live||!!t
- renderSetup(d)
  renderTrades(d)
  const old=b&&(Date.now()-Date.parse(b.Captured)>7*86400000)
  set('version',d.Version);set('service',d.Offline?'Offline inspection':'Local service on')
@@ -116,10 +115,12 @@ function render(){
  show('forget',(online||known)&&!locked)
  show('connected',online||known)
  show('sizing',online||locked)
- set('bridge',d.Offline?'Offline preview. No account access.':!d.Node?'Install Node.js 22 or newer to use the bundled CLI.':!online?'Signing in opens Coinbase. Link your account here to verify access.':'View and Trade only. Check exposure before switch-on.')
+ set('bridge',d.Offline?'Offline preview. No account access.':!d.Node?'Node.js 22 or newer is required for Coinbase.':!online?'You can use the radar without connecting.':'Connected · View and Trade')
  if(!reset&&d.CapCents>0){$('amount').value=(d.CapCents/100).toFixed(2);reset=true}
  $('amount').disabled=locked||d.Offline
- const preview=(d.Preview||[]),match=preview.length&&Math.round(Number($('amount').value)*100)===d.CapCents
+ const preview=(d.Preview||[]),age=preview.length?Date.now()-Date.parse(preview[0].At):Infinity
+ const match=!!(online&&age>=0&&age<=300000&&Math.round(Number($('amount').value)*100)===d.CapCents)
+ renderSetup(d,match)
  show('review',!locked)
  $('review').disabled=!online||busy||!Number($('amount').value)||d.Offline
  show('enable',!!match&&!locked)
@@ -136,7 +137,7 @@ function render(){
   body.append(el('p','This preview expires in five minutes. The service rechecks prices and margin at entry. Exit fees also apply.'))
  }
  if(!match)$('consent').checked=false
- $('start').disabled=busy||!$('consent').checked||d.Offline||d.Fault
+ $('start').disabled=busy||!available||!match||locked||!$('consent').checked||d.Offline||d.Fault
  show('stop',d.Live);show('close',!!t&&!d.Flatten&&!dispute&&t.Phase!=='Closing');show('position',!!t)
  show('reconcile',dispute)
  if(t){
@@ -151,9 +152,22 @@ function render(){
  for(let e of d.Events||[]){let r=el('div','','event');r.append(el('span',dt(e.At,true),'muted'),el('b',e.Kind),el('span',e.Message));events.append(r)}
  if(!d.Events?.length)events.append(el('p','No activity yet.'))
 }
-function renderSetup(d){
- show('onboard',!d.Connected&&!d.Live&&!d.Trade&&!d.AccountLabel)
- show('previewnote',d.Offline)
+function renderSetup(d,reviewed){
+ const locked=d.Live||!!d.Trade
+ show('onboard',!locked)
+ const [step,title,copy]=d.Offline?['OFFLINE','Dashboard preview','Account access is disabled.']:
+  !d.Node?['SETUP','Node.js is missing','Return to your setup chat for help with Node.js 22 or newer.']:
+  !d.Connected&&d.AccountLabel?['1 OF 3','Reconnect Coinbase','Try the saved key before creating another.']:
+  !d.Connected?['1 OF 3','Connect Coinbase','Choose the key file you downloaded from Coinbase. Trading stays off.']:
+  !reviewed?['2 OF 3','Set your maximum exposure','Enter a dollar amount below to check contract size and costs. No order will be placed.']:
+  ['3 OF 3','Review your schedule','Check the figures below. Start Live enables recurring orders when the strategy qualifies.']
+ set('setupstep',step);set('setuptitle',title);set('setupcopy',copy)
+ if(firstView){
+  firstView=false
+  if(!d.Offline&&d.Node&&!d.Fault&&!locked&&!d.Connected&&!d.AccountLabel&&!sessionStorage.getItem('viewOnly'))openForm()
+ }
+ if(($('dialog').open&&!busy)&&(d.Connected||locked||d.Offline||!d.Node))$('dialog').close()
+ checkImport()
  const x=d.Link||{}
  show('unshare',!!x.Sharing);show('sharinghelp',!!x.Sharing)
  for(const id of ['claude','other','unshare'])$(id).disabled=d.Offline||busy
@@ -192,12 +206,13 @@ async function refresh(){
  try{
   const r=await fetch('/api/state',{headers,cache:'no-store',signal:AbortSignal.timeout(7000)})
   if(!r.ok)throw Error()
-  data=await r.json();show('fatal',false);render()
+  data=await r.json();available=true;show('fatal',false);render()
  }catch{
   set('fatal','This session is unavailable. Reopen the Jackson app. Check Coinbase directly if an order could be open.');show('fatal',true)
   document.querySelector('.service').classList.add('lost');set('service','Disconnected')
   set('mode','Status unknown');$('mode').className='tag amber'
-  linked=false;setLaunchState()
+  available=false
+  if($('dialog').open)$('dialog').close()
   set('tradephase','Status unknown');set('held','Check Coinbase');set('openprofit','—');set('markcopy','Dashboard disconnected.')
   for(const id of ['start','review','connect','save'])$(id).disabled=true
  }
@@ -212,25 +227,63 @@ document.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{
  draw()
 })
 $('sync').onclick=()=>post('sync',{},'Radar sync complete.')
+let readingFile=false
+function importAvailable(){
+ return available&&data?.Node&&!data.Offline&&!data.Fault&&!data.Connected&&!data.Live&&!data.Trade&&$('dialog').open
+}
+function checkImport(){
+ const inactive=busy||readingFile||!importAvailable()
+ $('choose').disabled=inactive
+ set('choose',readingFile?'Checking Coinbase access…':'Choose JSON file and connect')
+ $('save').disabled=inactive||!$('owner').checked||!$('paste').value.trim()
+}
+function openForm(){
+ show('keyerror',false);$('dialog').showModal();checkImport()
+}
+for(const id of ['paste','owner'])$(id).oninput=()=>{show('keyerror',false);checkImport()}
+$('choose').onclick=()=>{
+ if(!importAvailable()||readingFile||busy)return
+ $('key').reset();show('keyerror',false);$('file').click()
+}
+$('file').onchange=async e=>{
+ const file=e.currentTarget.files[0]
+ if(!file||!importAvailable()||readingFile||busy)return
+ if(!file.name.toLowerCase().endsWith('.json')||file.size>16384||!file.size){
+  set('keyerror','Choose the JSON file downloaded from Coinbase.');show('keyerror',true);$('file').value='';return
+ }
+ readingFile=true;checkImport()
+ try{
+  const raw=await file.text()
+  if(importAvailable()&&file===$('file').files[0])await connectKey(raw)
+ }catch{
+  set('keyerror','Could not read that file. Choose the JSON file again.');show('keyerror',true)
+ }finally{readingFile=false;$('file').value='';checkImport()}
+}
 $('connect').onclick=async()=>{
  if(data.AccountLabel&&await post('restore'))return
- if(data.Live||data.Trade)return
- show('keyerror',false);$('dialog').showModal()
+ if(!available||data.Live||data.Trade||data.Connected)return
+ openForm()
 }
-$('x').onclick=()=>$('dialog').close()
-$('dialog').onclose=()=>$('key').reset()
+$('later').onclick=$('x').onclick=()=>{sessionStorage.setItem('viewOnly','yes');$('dialog').close()}
+$('dialog').oncancel=()=>sessionStorage.setItem('viewOnly','yes')
+$('dialog').onclose=()=>{$('key').reset();checkImport()}
+async function connectKey(raw){
+ if(!importAvailable()||busy)return
+ $('key').reset()
+ if(await post('import',{Key:raw,Consent:true})){
+  $('dialog').close()
+  if(available&&data.Connected){$('amount').focus();$('sizing').scrollIntoView({block:'center'})}
+ }
+ checkImport()
+}
 $('key').onsubmit=async e=>{
  e.preventDefault()
- const file=$('file').files[0]
- if(file&&file.size>16384){set('keyerror','Select a Coinbase JSON file.');show('keyerror',true);return}
- let key=file?await file.text():$('paste').value
- const owner=$('owner').checked;$('key').reset()
- if(await post('import',{Key:key,Consent:owner}))$('dialog').close()
- key=''
+ checkImport()
+ if(!$('save').disabled)await connectKey($('paste').value)
 }
 $('forget').onclick=()=>{if(confirm('Remove the saved key on this computer?'))post('forget',{},'Local key removed.')}
 $('amount').oninput=()=>{if(data){reset=true;render()}}
-$('review').onclick=()=>{$('consent').checked=false;post('review',{Amount:$('amount').value})}
+$('review').onclick=async()=>{$('consent').checked=false;if(await post('review',{Amount:$('amount').value})&&available&&!$('reviewed').hidden)$('reviewed').scrollIntoView({block:'start'})}
 $('consent').onchange=()=>render()
 $('start').onclick=()=>post('start',{Amount:$('amount').value,Consent:$('consent').checked},'Live schedule enabled.')
 $('stop').onclick=()=>post('stop',{},'New entries stopped.')

@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	version     = "0.1.0"
+	version     = "0.1.1"
 	strategyID  = "jackson-cushing-radar"
 	feedURL     = "https://research-api.pelyr.com/v1/oil-storage/downloads/cushing-index.csv"
 	minExpiry   = 72 * time.Hour

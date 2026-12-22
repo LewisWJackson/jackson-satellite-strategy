@@ -103,7 +103,7 @@ func (a *App) publish() {
 	a.snap.Store(data)
 	// A stale status file is a snapshot, never evidence that the process is still alive.
 	public := map[string]any{"strategy": strategyID, "version": version, "checked_at": now, "live": s.Live, "connected": a.B != nil, "has_trade": s.Trade != nil, "feed_sync": s.LastSync, "feed_issue": s.FeedError, "next_event": next, "issue": s.Problem, "offline": a.offline,
-		"broker_runtime": a.node != "", "local_key_linked": s.AccountHash != "", "feed_observations": len(v.History), "decision_week": d.Week, "decision": d.Side, "decision_reason": d.Reason, "exposure_limit_usd": float64(s.CapCents) / 100, "previewed": len(a.preview) > 0, "fault": a.Fault}
+		"broker_runtime": a.node != "", "local_key_linked": s.AccountHash != "", "feed_observations": len(v.History), "decision_week": d.Week, "decision": d.Side, "decision_reason": d.Reason, "exposure_limit_usd": float64(s.CapCents) / 100, "previewed": len(a.preview) > 0 && !now.Before(a.preview[0].At) && now.Sub(a.preview[0].At) <= 5*time.Minute, "fault": a.Fault}
 	if s.Trade != nil {
 		public["order_phase"] = s.Trade.Phase
 		public["product"] = s.Trade.Entry.Symbol
@@ -466,7 +466,7 @@ func instanceProof(token, challenge string) []byte {
 	_, _ = mac.Write([]byte("JacksonSatellite/instance/" + challenge))
 	return mac.Sum(nil)
 }
-func existing(addr, session string, open bool) bool {
+func existing(addr, session string, open func(string) error) bool {
 	buf, er := os.ReadFile(session)
 	if er != nil || len(buf) != 43 {
 		return false
@@ -490,8 +490,8 @@ func existing(addr, session string, open bool) bool {
 	if er != nil || response.StatusCode != 200 || !hmac.Equal(mac, instanceProof(string(buf), challenge)) {
 		return false
 	}
-	if open {
-		openUI("http://" + addr + "/#" + string(buf))
+	if open != nil {
+		return open("http://"+addr+"/#"+string(buf)) == nil
 	}
 	return true
 }
@@ -507,6 +507,8 @@ func dirForUser() (string, error) {
 }
 func run() error {
 	dashboard := flag.Bool("open-dashboard", false, "open the verified running dashboard only")
+	setup := flag.Bool("open-setup", false, "open the local dashboard and Coinbase key settings in Chrome for a new connection")
+	progress := flag.Bool("setup-status", false, "show only the next setup action for a verified running service")
 	info := flag.Bool("strategy", false, "print the embedded strategy specification")
 	buildVersion := flag.Bool("version", false, "print the build version")
 	headless := flag.Bool("no-browser", false, "run the local service without opening the page")
@@ -530,6 +532,12 @@ func run() error {
 		return errors.New("custom directory requires offline inspection")
 	}
 	addr := address
+	if *setup || *progress {
+		if (*setup && *progress) || *offline || *dashboard || *headless || *check || flag.NArg() != 0 {
+			return errors.New("run one setup command at a time against the installed service")
+		}
+		return guidedSetup(dir, addr, *setup, launch.OpenSetupPage, launch.OpenKeySettings)
+	}
 	if *offline {
 		addr = "127.0.0.1:0"
 		if *work == "" {
@@ -549,7 +557,7 @@ func run() error {
 			return errors.New("dashboard launcher requires an interactive session")
 		}
 		for i := 0; i < 40; i++ {
-			if existing(addr, filepath.Join(dir, "session"), true) {
+			if existing(addr, filepath.Join(dir, "session"), launch.OpenLocal) {
 				return nil
 			}
 			time.Sleep(300 * time.Millisecond)
@@ -578,7 +586,11 @@ func run() error {
 	session := filepath.Join(dir, "session")
 	listener, err := net.Listen("tcp4", addr)
 	if err != nil {
-		if !*offline && existing(addr, session, !*headless) {
+		open := launch.OpenLocal
+		if *headless {
+			open = nil
+		}
+		if !*offline && existing(addr, session, open) {
 			return nil
 		}
 		return errors.New("Local service port in use.")
