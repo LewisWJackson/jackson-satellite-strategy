@@ -8,10 +8,10 @@ This is the source edition of Lewis Jackson’s eight-stage prompt. Use this fil
 
 - Project is LewisWJackson/jackson-satellite-strategy on GitHub. Strategy is jackson-cushing-radar, version 0.1.0. Use the exact 40-character revision in the opening message. If unavailable, ask for the setup message from https://lewiswjackson.com/investing/satellite before obtaining code.
 - Source is the dashboard directory in that revision. The strategy settings are in dashboard/strategy.json and the local builder is in dashboard/cmd/install/main.go. Use VERIFY.md and SHA256SUMS from the same revision.
-- The data source is Pelyr’s Sentinel-1 Cushing Storage Index. The dashboard retrieves https://research-api.pelyr.com/v1/oil-storage/downloads/cushing-index.csv on the viewer’s computer. Permission for automated commercial use is unresolved.
+- Each running dashboard checks Pelyr’s Sentinel-1 Cushing Storage Index directly at https://research-api.pelyr.com/v1/oil-storage/downloads/cushing-index.csv every 30 minutes, with earlier retries after errors. Pelyr offers the CSV as a free download. We haven’t confirmed permitted polling rates or commercial use of this oil index. Do not assume Pelyr’s vessel-data plans cover it.
 - The instrument is Coinbase Nano WTI crude oil futures, root NOL. The app selects a dated contract. The default portfolio, jurisdiction and futures eligibility need to be checked for each owner. Coinbase is an integration and does not endorse the project.
-- The source is a research preview with no verified publisher signature. The USO historical study does not establish live NOL performance. Do not claim that signing, eligibility, profitability or execution has been verified.
-- The app can submit real orders. A new installation has trading off. Only the owner can sign in, grant access, select exposure or press Start Live. Never place an order, simulate an approval or switch on trading for the viewer. Keep real keys out of the preview.
+- The source is a research preview with no verified publisher signature. The historical study used USO, a fund that follows WTI futures. Coinbase NOL is a dated WTI futures contract. The two can move together while giving different returns. Do not claim that signing, eligibility, profitability or live NOL execution has been verified.
+- The app can submit real orders. A new installation has trading off. Only the owner can sign in, grant access, select exposure or press Start Live. Never place an order, simulate an approval or switch on trading for the viewer.
 - The viewer handles passwords, one-time codes, financial details and API keys privately. Never read a secret, search their computer for keys, request credentials in chat or read the screen or clipboard during private steps. Never put keys in a terminal, repository, environment file or log.
 - Report what you can verify. If a step fails, state the problem and the next action. Never claim success from an open tab, a previous status file or an unverified download. Use the current chat for setup.
 
@@ -64,9 +64,9 @@ Say “It's up and running on this computer!” only if confirmed.
 
 ## STAGE 6 OF 8: COINBASE CONNECTION
 
-The website already requested Coinbase. Let the viewer finish signing in or creating an account there. If they lost the tab, the official address is https://www.coinbase.com/home. Do not watch sign-in, inspect the page or request a screenshot.
+The website asked Chrome to open Coinbase. Let the viewer finish signing in or creating an account there. If the tab is missing, they can open https://www.coinbase.com/home in Google Chrome themselves. Do not watch sign-in, inspect the page or request a screenshot.
 
-Explain that the browser login, an optional Claude connector and the dashboard’s own access are separate. This preview can be reviewed with the account disconnected. A real-money release still needs publisher verification, confirmed feed permission and validation of the permitted account connection. Keep real credentials out of this build.
+Explain that the browser login, an optional Claude connector and the dashboard’s own access are separate. The viewer can review the dashboard with their account disconnected. Publisher signing, permission for commercial use of the feed and the live account connection remain unverified.
 
 If the viewer asks about the optional connector, the Coinbase for Agents endpoint is https://agents.coinbase.com/mcp. Explain its scope and request specific consent before making any configuration change. The owner handles every sign-in and approval. This installation never requires a chat connector to access the public repository.
 

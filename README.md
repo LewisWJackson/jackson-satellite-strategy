@@ -2,9 +2,9 @@
 
 [Open the setup page](https://lewiswjackson.com/investing/satellite)
 
-Click **Install Strategy** once. Sign in or create an account in the Coinbase tab. In the Claude desktop app, look for a new **Code** session. Check the message, then press **Enter**. Claude Code reads [the eight-stage guide](INSTALL.md) and asks before changing your computer.
+Click **Install Strategy** once. The site asks Google Chrome to open Coinbase and Claude Desktop to start a local **Code** session. Sign in or create an account in the Coinbase tab. In Claude, check the message, then press **Enter**. Claude Code reads [the eight-stage guide](INSTALL.md) and asks before changing your computer.
 
-If the browser blocks a destination, use the links on the setup page to reopen it. If Claude Code opens without the message, use **Copy setup message**. If you only have Claude on the web, you can read the guide there. Running commands on your computer requires a local session.
+Your browser may ask for permission or block an app link. If Coinbase did not open, go to https://www.coinbase.com/home in Chrome. If Claude Code opens without the message, use **Copy setup message**. If you only have Claude on the web, you can read the guide there. Running commands on your computer requires a local session.
 
 ## What gets installed
 
@@ -20,7 +20,9 @@ The research compared signals with USO shares. The dashboard targets [Coinbase N
 
 ## Research preview
 
-Trading starts off. The dashboard can place real orders if the owner enables it. Futures carry substantial loss risk. There is no verified publisher signature. Keep real credentials out of this preview. We have yet to confirm automated commercial use of the feed and account-specific eligibility. Coinbase is an integration. Coinbase does not sponsor or endorse this project.
+Trading starts off. The dashboard can place real orders if the owner enables it. Futures carry substantial loss risk. There is no verified publisher signature. Only the owner handles credentials, in the local dashboard. Never send keys to a chat. Account eligibility depends on the viewer. Coinbase is an integration. Coinbase does not sponsor or endorse this project.
+
+Each running dashboard requests the free Cushing CSV directly from Pelyr every 30 minutes and retries sooner after an error. Pelyr’s [oil research page](https://pelyr.com/research/oil-storage/) offers downloads. Its [data licence](https://pelyr.com/pelyr-data-license) describes vessel data and does not clearly specify commercial permissions or polling limits for this index.
 
 [Verification and prerequisites](VERIFY.md) · [Original Claude Code script](prompts/ONE-SHOT-CLAUDE-CODE.md) · [Bundled Coinbase CLI license](dashboard/thirdparty/LICENSE.coinbase)
 

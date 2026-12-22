@@ -34,6 +34,8 @@ For an isolated inspection, use `--offline --data-dir` followed by the absolute 
 
 ## Website checks
 
+Check that **Install Strategy** requests Google Chrome for Coinbase while the setup page remains open. If the browser declines the app link, the viewer must still be able to get the official Coinbase address. A request to open Chrome does not prove the app accepted it.
+
 On desktop, check that one gesture requests https://www.coinbase.com/home and a **new Claude Code** session using the [documented desktop link](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link). Confirm that the original page shows both steps and no download starts. Also check a blocked tab and a missing app. Neither case should claim a successful connection.
 
 Use a browser test which intercepts both destinations when testing the site. Confirm the text file from the pinned revision matches the full prompt shown on the page. An intercepted request does not verify an actual Claude session, login or real-money execution.
