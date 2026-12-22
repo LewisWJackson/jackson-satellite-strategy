@@ -1,6 +1,24 @@
 # Jackson Satellite Strategy
 
-Start with [Install Strategy](https://lewiswjackson.com/investing/satellite) or use the opening message on the [repository home page](https://github.com/LewisWJackson/jackson-satellite-strategy). Use a local Claude Code or Codex session with permission to control Google Chrome.
+**Copy the message below into Claude Code or Codex on your computer. Press Enter.** Enable Chrome access if your assistant asks. The same message resumes an existing installation.
+
+```text
+Install or resume Lewis Jackson’s Cushing radar strategy v0.1.1 on my computer. Guide me one action at a time.
+
+Read the full setup guide from this exact GitHub revision:
+
+https://raw.githubusercontent.com/LewisWJackson/jackson-satellite-strategy/8371cb5364bfe6067c611226cb4a5b0429c30309/INSTALL.md
+
+Verify the file’s SHA-256 against 50345fc2937aa3bbf00c76d17a5813e754b8b7dd82a9742c7d24fb52bdf17ea5. Use only that revision. Stop on a mismatch.
+
+Begin at Stage 1. After my approval, use my authorised Chrome controls to prepare the Coinbase key form. Stop before generating the key. I’ll sign in, create the key, select the JSON in my local dashboard and choose whether to trade. Never read my secrets or place orders.
+```
+
+[Read the setup guide](https://github.com/LewisWJackson/jackson-satellite-strategy/blob/8371cb5364bfe6067c611226cb4a5b0429c30309/INSTALL.md) · [View the pinned source](https://github.com/LewisWJackson/jackson-satellite-strategy/tree/8371cb5364bfe6067c611226cb4a5b0429c30309/dashboard)
+
+## What happens next
+
+You can also start with [Install Strategy](https://lewiswjackson.com/investing/satellite). The button requests Chrome for Coinbase and a new Claude Code session with the same message. You only need to use one of these routes.
 
 1. **Start setup.** The assistant checks your computer and builds the dashboard. It can also resume a running 0.1.0 or 0.1.1 installation without replacing it.
 2. **Review the Coinbase form.** When Chrome access is available, the assistant prepares the new key form and stops. Check the name, Default portfolio, View and Trade only, Transfer off and ECDSA. You sign in privately, create the key, finish verification and choose **Download API key**.
